@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Mamá Laura 🌸</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Twemoji for Apple-style emojis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
+
+<style>
+/* ════════════════════════════════════════
+   CSS VARIABLES & RESET
+════════════════════════════════════════ */
+:root {
+  --rose:      #c8556a;
+  --rose-lt:   #f5c6cf;
+  --rose-dk:   #8b2d42;
+  --blush:     #fdeef0;
+  --cream:     #fdf8f4;
+  --sage:      #c5d5c0;
+  --gold:      #c9963c;
+  --gold-lt:   #f5e6c8;
+  --text:      #3a2228;
+  --text-soft: #7a5560;
+  --white:     #ffffff;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-script:  'Great Vibes', cursive;
+  --font-body:    'Jost', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── Twemoji sizing ── */
+img.emoji {
+  height: 1.2em;
+  width: 1.2em;
+  vertical-align: -0.15em;
+  display: inline;
+}
+
+/* ════════════════════════════════════════
+   ANIMATED BACKGROUND CANVAS
+════════════════════════════════════════ */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .45;
+}
+
+/* ════════════════════════════════════════
+   HERO SECTION
+════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  overflow: hidden;
+  z-index: 1;
+  background: linear-gradient(165deg,
+    rgba(253,238,240,1) 0%,
+    rgba(253,248,244,0.9) 50%,
+    rgba(245,230,200,0.8) 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(200,85,106,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(201,150,60,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* decorative botanical lines */
+.hero-botanical {
+  position: absolute;
+  width: 220px; opacity: .18;
+  pointer-events: none;
+}
+.hero-botanical.left  { left: -20px; bottom: 10%; transform: scaleX(-1); }
+.hero-botanical.right { right: -20px; top: 10%; }
+
+.badge {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp .8s .3s forwards;
+}
+
+.hero-date {
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp .8s .5s forwards;
+}
+
+.hero-for {
+  font-family: var(--font-script);
+  font-size: clamp(28px,6vw,46px);
+  color: var(--rose-dk);
+  opacity: 0;
+  animation: fadeUp .8s .6s forwards;
+  margin-bottom: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(58px, 14vw, 120px);
+  line-height: .95;
+  color: var(--rose-dk);
+  letter-spacing: -2px;
+  opacity: 0;
+  animation: fadeUp .9s .8s forwards;
+  margin-bottom: 8px;
+}
+
+.hero-name {
+  font-family: var(--font-script);
+  font-size: clamp(42px, 10vw, 86px);
+  color: var(--rose);
+  opacity: 0;
+  animation: fadeUp .9s 1s forwards;
+  margin-bottom: 32px;
+}
+
+.hero-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp .8s 1.2s forwards;
+}
+.hero-divider span { width: 60px; height: 1px; background: var(--rose-lt); }
+
+.hero-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(16px, 3vw, 22px);
+  color: var(--text-soft);
+  max-width: 460px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp .8s 1.4s forwards;
+  margin-bottom: 48px;
+}
+
+.scroll-cta {
+  position: absolute;
+  bottom: 36px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--rose);
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp .8s 2s forwards;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(var(--rose), transparent);
+  animation: lineDrop 2s 2.5s ease-in-out infinite;
+}
+@keyframes lineDrop {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50%      { transform: scaleY(0.4); opacity: .4; }
+}
+
+/* ════════════════════════════════════════
+   HEART PHOTO SECTION
+════════════════════════════════════════ */
+.hearts-section {
+  position: relative;
+  z-index: 1;
+  padding: 90px 24px;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+  overflow: hidden;
+}
+
+.hearts-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(200,85,106,0.06) 0%, transparent 70%);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px; letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(30px, 6vw, 52px);
+  color: var(--rose-dk);
+  margin-bottom: 12px;
+}
+.section-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+/* HEART GRID */
+.hearts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.hearts-grid .heart-item:nth-child(2) { margin-top: 40px; }
+.hearts-grid .heart-item:nth-child(4) { grid-column: 1; margin-top: 20px; }
+.hearts-grid .heart-item:nth-child(5) { margin-top: -20px; }
+
+.heart-item {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  opacity: 0;
+  transform: translateY(30px) scale(.95);
+  transition: opacity .7s, transform .7s;
+}
+.heart-item.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.heart-wrapper {
+  position: relative;
+  width: 180px; height: 180px;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  filter: drop-shadow(0 12px 30px rgba(180,60,80,.22));
+}
+.heart-wrapper:hover {
+  transform: scale(1.07) rotate(2deg);
+  filter: drop-shadow(0 18px 40px rgba(180,60,80,.32));
+}
+
+/* SVG clip-path heart */
+.heart-svg-clip {
+  position: absolute;
+  width: 0; height: 0;
+}
+.heart-img-wrap {
+  width: 100%; height: 100%;
+  clip-path: url(#heartPath);
+  overflow: hidden;
+  border-radius: 0;
+}
+
+/* We use inline SVG clipPath per item */
+.heart-clip-container {
+  width: 180px; height: 180px;
+  position: relative;
+  overflow: visible;
+}
+
+.heart-photo {
+  width: 180px; height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+.heart-wrapper:hover .heart-photo { transform: scale(1.06); }
+
+/* placeholder style */
+.heart-placeholder {
+  width: 180px; height: 180px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--rose-lt), var(--gold-lt));
+  cursor: pointer;
+  gap: 8px;
+}
+.heart-placeholder span {
+  font-size: 28px; display: block;
+}
+.heart-placeholder p {
+  font-family: var(--font-body);
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-dk);
+  opacity: .7;
+}
+
+.heart-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-soft);
+  text-align: center;
+  max-width: 160px;
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════════════
+   POEM SECTION
+════════════════════════════════════════ */
+.poem-section {
+  position: relative; z-index: 1;
+  padding: 100px 24px;
+  background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.poem-section::after {
+  content: '';
+  position: absolute;
+  top: -80px; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px;
+  background: linear-gradient(transparent, var(--rose-lt));
+}
+
+.poem-ornament {
+  font-family: var(--font-script);
+  font-size: 56px;
+  color: var(--rose-lt);
+  line-height: 1;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.poem-card {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 56px 48px;
+  background: var(--white);
+  border: 1px solid rgba(200,85,106,.15);
+  border-radius: 3px;
+  position: relative;
+  box-shadow:
+    0 2px 0 var(--rose-lt),
+    0 30px 80px rgba(180,60,80,.1),
+    inset 0 0 60px rgba(253,238,240,.8);
+}
+
+.poem-card::before, .poem-card::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px solid rgba(200,85,106,.08);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.poem-title {
+  font-family: var(--font-script);
+  font-size: 38px;
+  color: var(--rose);
+  margin-bottom: 36px;
+}
+
+.poem-lines {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.poem-lines li {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.5vw, 19px);
+  line-height: 1.85;
+  color: var(--text);
+}
+.poem-lines li.italic {
+  font-style: italic;
+  color: var(--rose-dk);
+}
+.poem-lines li.space { margin-top: 18px; }
+.poem-lines li.small {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--text-soft);
+  margin-top: 28px;
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════
+   MESSAGES SECTION
+════════════════════════════════════════ */
+.messages-section {
+  position: relative; z-index: 1;
+  padding: 100px 24px;
+  background: var(--cream);
+}
+
+.messages-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 10% 50%, rgba(201,150,60,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 50%, rgba(200,85,106,.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.msg-card {
+  background: var(--white);
+  border: 1px solid rgba(200,85,106,.12);
+  border-radius: 2px;
+  padding: 36px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s, transform .6s, box-shadow .3s;
+}
+.msg-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.msg-card:hover {
+  box-shadow: 0 16px 48px rgba(180,60,80,.12);
+  transform: translateY(-4px);
+}
+
+.msg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(var(--rose-lt), var(--gold-lt));
+}
+
+.msg-number {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(200,85,106,.12);
+  position: absolute;
+  top: 12px; right: 18px;
+  line-height: 1;
+}
+
+.msg-emoji-wrap {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.msg-text {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 2vw, 17px);
+  line-height: 1.85;
+  color: var(--text);
+  font-weight: 300;
+}
+
+/* ════════════════════════════════════════
+   TIMELINE / MEMORIES
+════════════════════════════════════════ */
+.timeline-section {
+  position: relative; z-index: 1;
+  padding: 100px 24px;
+  background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+  overflow: hidden;
+}
+
+.timeline {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--rose-lt), var(--gold-lt), var(--rose-lt));
+}
+
+.tl-item {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 52px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity .7s, transform .7s;
+}
+.tl-item.right { flex-direction: row-reverse; transform: translateX(20px); }
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+.tl-content {
+  flex: 1;
+  text-align: right;
+}
+.tl-item.right .tl-content { text-align: left; }
+
+.tl-dot {
+  position: relative;
+  width: 12px; height: 12px; flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.tl-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--rose);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 1px var(--rose-lt);
+}
+
+.tl-emoji { font-size: 22px; margin-bottom: 6px; display: block; }
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 600;
+  color: var(--rose-dk);
+  margin-bottom: 6px;
+}
+.tl-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+/* ════════════════════════════════════════
+   CLOSING SECTION
+════════════════════════════════════════ */
+.closing {
+  position: relative; z-index: 1;
+  padding: 120px 24px 100px;
+  text-align: center;
+  background: linear-gradient(160deg,
+    rgba(253,238,240,1) 0%,
+    rgba(253,248,244,1) 50%,
+    rgba(245,230,200,.6) 100%);
+  overflow: hidden;
+}
+
+.closing-heart-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 500px; height: 500px;
+  opacity: .04;
+  pointer-events: none;
+}
+
+.closing-emoji {
+  font-size: 52px;
+  display: block;
+  animation: heartBeat 1.6s ease-in-out infinite;
+  margin-bottom: 28px;
+}
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  14%     { transform: scale(1.2); }
+  28%     { transform: scale(1); }
+  42%     { transform: scale(1.15); }
+  56%     { transform: scale(1); }
+}
+
+.closing-title {
+  font-family: var(--font-script);
+  font-size: clamp(44px, 10vw, 88px);
+  color: var(--rose-dk);
+  margin-bottom: 12px;
+}
+
+.closing-sub {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 3vw, 22px);
+  font-style: italic;
+  color: var(--text-soft);
+  max-width: 500px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+.closing-firma {
+  font-family: var(--font-script);
+  font-size: 32px;
+  color: var(--rose);
+  margin-top: 20px;
+}
+
+.closing-stars {
+  display: flex; justify-content: center; gap: 20px;
+  font-size: 20px;
+  margin-top: 32px;
+  opacity: .6;
+}
+
+/* confetti */
+.confetti-piece {
+  position: fixed;
+  width: 8px; height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ════════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════════ */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 9999;
+  background: rgba(30,10,15,.92);
+  backdrop-filter: blur(12px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw; max-height: 90vh;
+  animation: lbIn .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes lbIn {
+  from { transform: scale(.8); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+.lightbox-inner img {
+  max-width: 100%; max-height: 80vh;
+  border-radius: 4px;
+  display: block;
+  clip-path: url(#heartPathLB);
+}
+.lightbox-close {
+  position: absolute;
+  top: -16px; right: -16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: none; cursor: pointer;
+  color: white; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s;
+}
+.lightbox-close:hover { transform: scale(1.1) rotate(90deg); }
+
+/* ════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════
+   UPLOAD HINT BANNER
+════════════════════════════════════════ */
+.upload-banner {
+  position: fixed;
+  bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--rose-dk);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 12px; letter-spacing: 1px;
+  z-index: 1000;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(140,45,66,.4);
+  transition: transform .2s, opacity .2s;
+  white-space: nowrap;
+}
+.upload-banner:hover { transform: translateX(-50%) translateY(-2px); }
+.upload-banner.hidden { opacity: 0; pointer-events: none; }
+
+/* responsive */
+@media (max-width: 600px) {
+  .hearts-grid { grid-template-columns: repeat(2,1fr); gap: 20px 12px; }
+  .hearts-grid .heart-item:nth-child(2) { margin-top: 0; }
+  .hearts-grid .heart-item:nth-child(5) { margin-top: 0; }
+  .heart-wrapper, .heart-placeholder, .heart-photo { width: 140px; height: 140px; }
+  .heart-clip-container { width: 140px; height: 140px; }
+  .poem-card { padding: 36px 24px; }
+  .timeline::before { left: 0; }
+  .tl-item, .tl-item.right { flex-direction: column; gap: 12px; padding-left: 24px; }
+  .tl-dot { display: none; }
+  .tl-content, .tl-item.right .tl-content { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ Background particle canvas ══ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ══ Hidden SVG defs for heart clip paths ══ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <clipPath id="heartPath" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.85
+        C0.5,0.85 0.02,0.55 0.02,0.28
+        C0.02,0.12 0.14,0.02 0.28,0.02
+        C0.38,0.02 0.46,0.08 0.5,0.16
+        C0.54,0.08 0.62,0.02 0.72,0.02
+        C0.86,0.02 0.98,0.12 0.98,0.28
+        C0.98,0.55 0.5,0.85 0.5,0.85 Z"/>
+    </clipPath>
+    <clipPath id="heartPathLB" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.85
+        C0.5,0.85 0.02,0.55 0.02,0.28
+        C0.02,0.12 0.14,0.02 0.28,0.02
+        C0.38,0.02 0.46,0.08 0.5,0.16
+        C0.54,0.08 0.62,0.02 0.72,0.02
+        C0.86,0.02 0.98,0.12 0.98,0.28
+        C0.98,0.55 0.5,0.85 0.5,0.85 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="top">
+
+  <!-- Botanical SVGs -->
+  <svg class="hero-botanical left" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100,380 Q90,300 110,250 Q80,200 100,150 Q70,100 90,50" stroke="#c8556a" stroke-width="1.5" fill="none"/>
+    <ellipse cx="130" cy="200" rx="35" ry="20" fill="#c8556a" transform="rotate(-30,130,200)"/>
+    <ellipse cx="80" cy="150" rx="28" ry="16" fill="#c9963c" transform="rotate(20,80,150)"/>
+    <ellipse cx="120" cy="100" rx="22" ry="13" fill="#c8556a" transform="rotate(-15,120,100)"/>
+    <circle cx="100" cy="50" r="8" fill="#c9963c"/>
+    <ellipse cx="70" cy="260" rx="30" ry="16" fill="#c5d5c0" transform="rotate(25,70,260)"/>
+    <ellipse cx="125" cy="310" rx="25" ry="14" fill="#c5d5c0" transform="rotate(-20,125,310)"/>
+  </svg>
+
+  <svg class="hero-botanical right" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100,380 Q90,300 110,250 Q80,200 100,150 Q70,100 90,50" stroke="#c8556a" stroke-width="1.5" fill="none"/>
+    <ellipse cx="130" cy="200" rx="35" ry="20" fill="#c8556a" transform="rotate(-30,130,200)"/>
+    <ellipse cx="80" cy="150" rx="28" ry="16" fill="#c9963c" transform="rotate(20,80,150)"/>
+    <ellipse cx="120" cy="100" rx="22" ry="13" fill="#c8556a" transform="rotate(-15,120,100)"/>
+    <circle cx="100" cy="50" r="8" fill="#c9963c"/>
+    <ellipse cx="70" cy="260" rx="30" ry="16" fill="#c5d5c0" transform="rotate(25,70,260)"/>
+  </svg>
+
+  <p class="badge">✦ &nbsp; Para la mujer de mi vida &nbsp; ✦</p>
+  <p class="hero-date">15 · Abril · 2026</p>
+  <p class="hero-for">Con todo mi amor,</p>
+  <h1 class="hero-title">Feliz<br>Cumpleaños</h1>
+  <h2 class="hero-name">Mamá Laura</h2>
+
+  <div class="hero-divider">
+    <span></span>
+    <span style="font-size:18px">🌸</span>
+    <span></span>
+  </div>
+
+  <p class="hero-quote">
+    "Hay personas que iluminan el mundo con su sola presencia.<br>
+    Tú eres una de ellas, y tengo la suerte de llamarte mamá."
+  </p>
+
+  <div class="scroll-cta">
+    <span>continúa</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════ FOTOS EN CORAZÓN ══════════════ -->
+<section class="hearts-section">
+  <div class="section-header">
+    <p class="section-label">✦ &nbsp; Nuestros momentos &nbsp; ✦</p>
+    <h2 class="section-title">Historias que llevo en el corazón</h2>
+    <p class="section-sub">Cada foto es un recuerdo que atesoro para siempre</p>
+  </div>
+
+  <div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 1.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption">Siempre tan hermosa 💐</p>
+</div>
+
+<div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 2.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+        <span>📷</span>
+        <p>foto 1</p>
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption">Creciendo juntas 🌸</p>
+</div>
+
+<div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 3.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption"> El motivo de mis sonrisas 💐</p>
+
+  <div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 4.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption"> Tu y yo siempre 🌸</p>
+
+ <div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 5.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption"> Desde el primer día 💐</p>
+
+  <div class="heart-item" style="transition-delay:.1s">
+  <div class="heart-wrapper" onclick="openLightbox(0)">
+    <div class="heart-clip-container">
+      <img class="heart-photo" id="photo0" src="foto 6.jpeg.jpeg" alt="Foto 1" style="display:block">
+      <div class="heart-placeholder" id="placeholder0" style="display:none">
+      </div>
+    </div>
+  </div>
+  <p class="heart-caption"> Mi mayor regalo 🌸</p>
+
+  <!-- hidden file inputs -->
+  <input type="file" accept="image/*" id="fileInput0" style="display:none" onchange="loadPhoto(0,this)">
+  <input type="file" accept="image/*" id="fileInput1" style="display:none" onchange="loadPhoto(1,this)">
+  <input type="file" accept="image/*" id="fileInput2" style="display:none" onchange="loadPhoto(2,this)">
+  <input type="file" accept="image/*" id="fileInput3" style="display:none" onchange="loadPhoto(3,this)">
+  <input type="file" accept="image/*" id="fileInput4" style="display:none" onchange="loadPhoto(4,this)">
+  <input type="file" accept="image/*" id="fileInput5" style="display:none" onchange="loadPhoto(5,this)">
+</section>
+
+<!-- ══════════════ POEMA ══════════════ -->
+<section class="poem-section">
+  <span class="poem-ornament">❦</span>
+  <div class="poem-card">
+    <h3 class="poem-title">Para ti, mami</h3>
+    <ul class="poem-lines">
+      <li>Hay manos que construyen mundos</li>
+      <li class="italic">y las tuyas construyeron el mío.</li>
+      <li class="space">Hay voces que calman las tormentas</li>
+      <li class="italic">y la tuya siempre calmó las mías.</li>
+      <li class="space">Hay ojos que miran con infinita ternura,</li>
+      <li class="italic">y los tuyos son los primeros que vi al llegar.</li>
+      <li class="space">Dios eligió para mí el regalo más puro,</li>
+      <li class="italic">y ese regalo eres tú, mamá.</li>
+      <li class="space">Gracias por cada madrugada en vela,</li>
+      <li class="italic">por cada herida que sanaste con amor,</li>
+      <li>por enseñarme a caminar cuando caía</li>
+      <li class="italic">y a levantarme cuando dolía más.</li>
+      <li class="space">Eres la raíz de todo lo que soy.</li>
+      <li class="small">— con amor infinito, tu hija 🌸 —</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ MENSAJES ══════════════ -->
+<section class="messages-section">
+  <div class="section-header">
+    <p class="section-label">✦ &nbsp; Desde mi corazón &nbsp; ✦</p>
+    <h2 class="section-title">Lo que quiero que sepas</h2>
+    <p class="section-sub">Palabras que llevo guardadas y hoy te entrego</p>
+  </div>
+
+  <div class="messages-grid">
+
+    <div class="msg-card" style="transition-delay:.1s">
+      <span class="msg-emoji-wrap">🙏</span>
+      <p class="msg-text">Soy la persona más agradecida con Dios por ponerte en mi camino. Crecer a tu lado es lo mejor que me pudo pasar en esta vida.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.2s">
+      <span class="msg-emoji-wrap">⭐</span>
+      <p class="msg-text">Eres y serás siempre mi mayor ejemplo a seguir. Tu fortaleza es lo que más admiro de ti — eres la mujer más valiente que conozco.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.3s">
+      <span class="msg-emoji-wrap">💛</span>
+      <p class="msg-text">No tengo ningún recuerdo desde mi niñez hasta hoy que no estés en él. Gracias por siempre estar presente en cada momento de mi vida.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.4s">
+      <span class="msg-emoji-wrap">🏠</span>
+      <p class="msg-text">Sé que siempre podré regresar a tus brazos para sentirme segura y amada. Tu abrazo es el hogar más cálido del mundo.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.5s">
+      <span class="msg-emoji-wrap">🌺</span>
+      <p class="msg-text">Espero un día ser la mejor mamá del mundo, como tú lo eres conmigo. Eres mi modelo de amor, de paciencia y de entrega sin límite.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.6s">
+      <span class="msg-emoji-wrap">✨</span>
+      <p class="msg-text">Cada vez que me siento perdida, pienso en ti y recuerdo de dónde vengo. Me enseñaste que con amor y esfuerzo todo es posible.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.7s">
+      <span class="msg-emoji-wrap">🌸</span>
+      <p class="msg-text">Gracias por cada sacrificio que hiciste sin que yo lo pidiera, por cada noche que velaste, por cada vez que pusiste mis sueños antes que los tuyos.</p>
+    </div>
+
+    <div class="msg-card" style="transition-delay:.8s">
+      <span class="msg-emoji-wrap">💖</span>
+      <p class="msg-text">Hoy y todos los días de mi vida quiero que sepas que te amo con cada parte de mi ser. Ser tu hija es el privilegio más grande que tengo.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ TIMELINE ══════════════ -->
+<section class="timeline-section">
+  <div class="section-header">
+    <p class="section-label">✦ &nbsp; Recuerdos &nbsp; ✦</p>
+    <h2 class="section-title">Momentos que nos definen</h2>
+    <p class="section-sub">De tu mano aprendí todo lo que importa</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <span class="tl-emoji">👶</span>
+        <h4 class="tl-title">El primer día</h4>
+        <p class="tl-text">El día que nací fuiste tú la primera voz que escuché. Desde ese momento decidiste amarne sin condiciones.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <span class="tl-emoji">🎒</span>
+        <h4 class="tl-title">Mis primeros pasos</h4>
+        <p class="tl-text">Estuviste ahí para atraparme cada vez que caí — literal y figurativamente. Gracias por nunca soltar mi mano.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <span class="tl-emoji">🎓</span>
+        <h4 class="tl-title">Cada logro mío</h4>
+        <p class="tl-text">Cada vez que alcanzo algo, sé que detrás hay años de tu trabajo, tu fe en mí y tus oraciones.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item right">
+      <div class="tl-content">
+        <span class="tl-emoji">🌙</span>
+        <h4 class="tl-title">Las noches difíciles</h4>
+        <p class="tl-text">En mis momentos más oscuros, tu voz fue siempre la luz que me trajo de regreso a casa.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-content">
+        <span class="tl-emoji">🌸</span>
+        <h4 class="tl-title">Hoy</h4>
+        <p class="tl-text">Hoy celebramos tu vida — y con ella, todo lo que tú has construido: una familia, un hogar, y una hija que te adora.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ CLOSING ══════════════ -->
+<section class="closing" id="closing">
+
+  <!-- big heart background -->
+  <svg class="closing-heart-bg" viewBox="0 0 200 200" fill="var(--rose)">
+    <path d="M100,170 C100,170 15,115 15,60 C15,32 35,12 60,12 C75,12 90,20 100,32 C110,20 125,12 140,12 C165,12 185,32 185,60 C185,115 100,170 100,170 Z"/>
+  </svg>
+
+  <span class="closing-emoji">💗</span>
+  <h2 class="closing-title">Te amo, mami</h2>
+  <p class="closing-sub">
+    Que este día sea tan hermoso como tú lo eres.<br>
+    Que el universo te devuelva todo el amor<br>
+    que llevas toda la vida regalando.
+  </p>
+
+  <p style="font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--text-soft);margin-bottom:6px;">
+    Con todo mi corazón,
+  </p>
+  <p class="closing-firma">Ashlyn Naomi Barrera🌸</p>
+
+  <div class="closing-stars">
+    <span>✨</span><span>🌸</span><span>✨</span>
+  </div>
+    <span>🌸</span>
+    <span>🌿</span>
+    <span>✨</span>
+    <span>🌷</span>
+    <span>💫</span>
+  </div>
+</section>
+
+<!-- ══ Lightbox ══ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lbImg" src="" alt="Foto ampliada">
+  </div>
+</div>
+
+<!-- ══ Upload hint ══ -->
+<div class="upload-banner" id="uploadBanner" onclick="triggerUpload(nextSlot())">
+  📷 &nbsp; Toca una foto para agregar tus imágenes
+</div>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+/* ── Twemoji parse ── */
+document.addEventListener('DOMContentLoaded', () => {
+  twemoji.parse(document.body, {
+    folder: 'svg', ext: '.svg',
+    base: 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/'
+  });
+});
+
+/* ── Background particle canvas ── */
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['#f5c6cf','#f5e6c8','#c5d5c0','#e8c8d8','#fde0c8'];
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x  = Math.random() * W;
+      this.y  = init ? Math.random() * H : -20;
+      this.r  = Math.random() * 5 + 2;
+      this.vx = (Math.random() - .5) * .4;
+      this.vy = Math.random() * .6 + .2;
+      this.alpha = Math.random() * .5 + .15;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.isHeart = Math.random() > .65;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.y > H + 20) this.reset(false);
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      if (this.isHeart) {
+        drawHeart(ctx, this.x, this.y, this.r * 1.5, this.color);
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawHeart(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(0, .3);
+    ctx.bezierCurveTo(0, 0, -.5, -.5, -1, -.3);
+    ctx.bezierCurveTo(-1.5, 0, -1, .8, 0, 1.3);
+    ctx.bezierCurveTo(1, .8, 1.5, 0, 1, -.3);
+    ctx.bezierCurveTo(.5, -.5, 0, 0, 0, .3);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll(
+  '.heart-item, .msg-card, .tl-item, .section-header'
+);
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: .12 });
+
+revealEls.forEach(el => observer.observe(el));
+
+/* ── Photo upload ── */
+const photoData = new Array(5).fill(null);
+
+function triggerUpload(i) {
+  document.getElementById('fileInput' + i).click();
+}
+
+function loadPhoto(i, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    photoData[i] = e.target.result;
+    const img = document.getElementById('photo' + i);
+    const ph  = document.getElementById('placeholder' + i);
+    img.src = e.target.result;
+    img.style.display = 'block';
+    ph.style.display  = 'none';
+    checkAllPhotos();
+    // re-parse twemoji after DOM changes
+    twemoji.parse(document.body, {
+      folder: 'svg', ext: '.svg',
+      base: 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/'
+    });
+  };
+  reader.readAsDataURL(file);
+}
+
+function checkAllPhotos() {
+  const filled = photoData.filter(Boolean).length;
+  if (filled === 5) {
+    document.getElementById('uploadBanner').classList.add('hidden');
+    launchConfetti();
+  }
+}
+
+function nextSlot() {
+  return photoData.findIndex(d => !d) || 0;
+}
+
+/* ── Lightbox ── */
+function openLightbox(i) {
+  const src = photoData[i];
+  if (!src) { triggerUpload(i); return; }
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') &&
+      !e.target.classList.contains('lightbox-close')) return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+/* ── Confetti ── */
+function launchConfetti() {
+  const colors = ['#c8556a','#c9963c','#c5d5c0','#f5c6cf','#f5e6c8','#e8c8d8'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `
+        left: ${Math.random()*100}vw;
+        top: -10px;
+        background: ${colors[Math.floor(Math.random()*colors.length)]};
+        transform: rotate(${Math.random()*360}deg);
+        animation-duration: ${Math.random()*2+2}s;
+        animation-delay: ${Math.random()*.5}s;
+        border-radius: ${Math.random()>.5?'50%':'2px'};
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+/* ── Banner hide after scroll ── */
+let bannerHidden = false;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400 && !bannerHidden) {
+    bannerHidden = true;
+    document.getElementById('uploadBanner').classList.add('hidden');
+  }
+}, { passive: true });
+</script>
+
+</body>
+</html>
